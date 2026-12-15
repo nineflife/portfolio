@@ -49,12 +49,17 @@ function backCover() {
   </article>`;
 }
 
+function chapterImage(item, thumbnail = false) {
+  const attributes = thumbnail ? 'alt="" loading="lazy"' : `alt="${escapeHTML(item.alt)}" draggable="false"`;
+  return `<img src="${escapeHTML(item.image)}"${item.collage ? ' class="collage"' : ""} ${attributes}>`;
+}
+
 function page(index, side) {
   if (index === 0) return side === "right" ? cover() : "";
   if (index === last) return side === "left" || compact.matches ? backCover() : "";
 
   const item = chapters[index - 1];
-  const image = `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" draggable="false">`;
+  const image = chapterImage(item);
   if (side === "right" && !compact.matches)
     return `<figure class="page photograph">${image}</figure>`;
 
@@ -181,7 +186,7 @@ function makeIndex() {
     button.setAttribute("aria-label", pageName(i));
     const item = chapters[i - 1];
     button.innerHTML = `<div class="mini">${item
-      ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">`
+      ? chapterImage(item, true)
       : (i === 0 ? cover() : '<div class="mini-back">to be<br>continued.</div>')}
       </div><span>${item ? escapeHTML(item.year) : pageName(i)}</span>`;
     button.addEventListener("click", () => {

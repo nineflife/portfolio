@@ -10,8 +10,9 @@ const lifebook = {
       year: "Facebook",
       title: "First light",
       text: "Before my own memories, there were the stories people told me. This is where they all begin.",
-      image: "assets/photos/2006.webp",
-      alt: "Sunrise over a field of golden grass and low mist",
+      image: "assets/photos/facebook.webp",
+      collage: true,
+      alt: "Three instant photos on navy paper showing a sunny courtyard, a selfie in glasses, and a smile beside a soccer field.",
     },
     {
       year: "Instagram",
