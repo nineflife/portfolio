@@ -370,12 +370,12 @@ svg {
   position: absolute;
   top: 15%;
   left: 7%;
-  font-size: 28cqw;
+  font-size: 17.2cqw;
   line-height: 1;
   letter-spacing: -.066em;
   font-weight: 650;
 }
-.chapter h2.long-label { font-size: 17.2cqw }
+.chapter h2.long-label { font-size: 15.6cqw }
 .chapter h2 span { color: var(--wine) }
 .story { position: absolute; bottom: 21%; left: 9%; width: 78% }
 .story h3 { font-size: 6.7cqw; font-weight: 570; letter-spacing: -.052em; margin-bottom: 3.3cqw }
@@ -390,7 +390,7 @@ svg {
   padding-top: 3.4cqw;
 }
 .years button { position: relative }
-.years button::after { content: ""; position: absolute; inset: -3.5cqw -1.6cqw }
+.years button::after { content: ""; position: absolute; inset: -3.5cqw -1cqw }
 .years button::before {
   content: "";
   position: absolute;
@@ -522,7 +522,7 @@ dialog::backdrop { background: #1c060fc7; backdrop-filter: blur(7px) }
   .chapter::after { background: linear-gradient(to right, #5d473850, #ffffff38 2%, transparent 6%) }
   .chapter-head { top: 5%; padding-bottom: 1.65cqw }
   .chapter-head, .years { left: 7.5%; right: 7.5%; font-size: 2.9cqw }
-  .chapter h2 { top: 10.5%; left: 6.3%; font-size: 17.2cqw; letter-spacing: -.065em }
+  .chapter h2 { top: 10.5%; left: 6.3%; letter-spacing: -.065em }
   .chapter img { position: absolute; left: 7.5%; top: 25.75%; width: 85%; height: 35% }
   .story { top: 64%; width: 85%; left: 7.5%; bottom: auto }
   .story h3 { font-size: 5.9cqw; margin-bottom: 1.7cqw }

@@ -58,13 +58,13 @@ function page(index, side) {
 
   return `<article class="page chapter">
     <div class="chapter-head"><span>Chapter ${number(index)}</span><span>${escapeHTML(lifebook.title)}</span></div>
-    <h2 class="${String(item.year).length > 4 ? "long-label" : ""}">${escapeHTML(item.year)}<span>.</span></h2>
+    <h2 class="${String(item.year).length > 9 ? "long-label" : ""}">${escapeHTML(item.year)}<span>.</span></h2>
     ${compact.matches ? image : ""}
     <div class="story">
       <h3>${escapeHTML(item.title)}</h3>
       <p>${escapeHTML(item.text)}</p>
     </div>
-    <nav class="years" aria-label="Timeline">${chapters.map((chapter, i) =>
+    <nav class="years" aria-label="Chapters">${chapters.map((chapter, i) =>
       `<button type="button" data-page="${i + 1}" ${i + 1 === index ? 'aria-current="page"' : ""}>${escapeHTML(chapter.year)}</button>`).join("")}
     </nav>
   </article>`;
