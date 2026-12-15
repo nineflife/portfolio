@@ -1,0 +1,52 @@
+// Edit these sample chapters or add your own, in the order you want to read them.
+// Use relative image paths so the book also works on GitHub Pages and offline.
+const lifebook = {
+  name: "ninef",
+  title: "Lifebook",
+  years: "2006–2026",
+  github: "https://github.com/NiNef-ai",
+  chapters: [
+    {
+      year: "2006",
+      title: "First light",
+      text: "Before my own memories, there were the stories people told me. This is where they all begin.",
+      image: "assets/photos/2006.webp",
+      alt: "Sunrise over a field of golden grass and low mist",
+    },
+    {
+      year: "2010",
+      title: "Small adventures",
+      text: "A path between the trees felt like a secret passage. I could spend a whole afternoon finding out where it went.",
+      image: "assets/photos/2010.webp",
+      alt: "A narrow woodland path in dappled sunlight",
+    },
+    {
+      year: "2014",
+      title: "After school",
+      text: "Bags on the ground, one ball between us. We always had time for one more game before it got dark.",
+      image: "assets/photos/2014.webp",
+      alt: "A basketball on an outdoor court, with a hoop in the distance",
+    },
+    {
+      year: "2018",
+      title: "The long way home",
+      text: "I started taking the long way home. There was something about watching the windows light up, one by one.",
+      image: "assets/photos/2018.webp",
+      alt: "Car lights reflected on a city street at dusk",
+    },
+    {
+      year: "2022",
+      title: "Between waves",
+      text: "I remember the quiet just before each wave broke. For a little while, I could hear myself think.",
+      image: "assets/photos/2022.webp",
+      alt: "The crest of a blue wave against a pale sky",
+    },
+    {
+      year: "2026",
+      title: "An open horizon",
+      text: "Twenty years fit into a handful of pages. I wonder which part of today I’ll remember in another twenty.",
+      image: "assets/photos/2026.webp",
+      alt: "Layers of mountain ridges fading into a peach sky",
+    },
+  ],
+};

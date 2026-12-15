@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#521522">
+  <title>ninef — Lifebook</title>
+  <meta name="description" content="Turn the pages of ninef’s Lifebook, a visual timeline from 2006 to 2026.">
+  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="timeline.js"></script>
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" type="button" title="Back to cover" aria-label="Back to cover">
+      <svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true">
+        <path d="M16 7C13 4.9 8.5 4 2 4.3v19C7.7 23 12.1 24 16 26c3.9-2 8.3-3 14-2.7v-19C23.5 4 19 4.9 16 7v19"/>
+        <path d="M6 8.4c2.6 0 4.7.4 6.4 1.2m7.2 0c1.7-.8 3.8-1.2 6.4-1.2"/>
+      </svg>
+      <span></span>
+    </button>
+    <nav aria-label="Book tools">
+      <button id="index" type="button" aria-haspopup="dialog" aria-controls="contents">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="5.5" height="5.5" rx=".6"/>
+          <rect x="11" y="1.5" width="5.5" height="5.5" rx=".6"/>
+          <rect x="1.5" y="11" width="5.5" height="5.5" rx=".6"/>
+          <rect x="11" y="11" width="5.5" height="5.5" rx=".6"/>
+        </svg>
+        Index
+      </button>
+      <button id="fullscreen" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+          <path class="collapse" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="reader" aria-label="Interactive portfolio">
+    <div class="stage">
+      <div class="book" id="book"></div>
+      <button class="invitation" aria-label="Open book">
+        <svg viewBox="0 0 104 60" width="104" height="60" aria-hidden="true">
+          <path d="M101 49C69 57 38 51 38 35c0-12 17-14 16-1C52 53 15 38 4 7M3 22 3 5Q10 9 19 12"/>
+        </svg>
+        <span>Click to open</span>
+      </button>
+    </div>
+    <nav class="navigation" aria-label="Turn pages">
+      <button id="prev" type="button" title="Previous page" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+          <path d="M21 12H3m8-8-8 8 8 8"/>
+        </svg>
+      </button>
+      <div class="position">
+        <span class="current"></span>
+        <input type="range" id="progress" aria-label="Go to page" min="1" value="1" step="1">
+        <span class="total"></span>
+      </div>
+      <button id="next" type="button" title="Next page" aria-label="Next page">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+          <path d="M3 12h18M13 4l8 8-8 8"/>
+        </svg>
+      </button>
+    </nav>
+    <span class="sr-only" role="status" aria-live="polite"></span>
+    <noscript>Enable JavaScript to turn the pages of this book.</noscript>
+  </main>
+
+  <dialog id="contents" aria-labelledby="index-heading">
+    <div class="dialog-header">
+      <h2 id="index-heading">index.</h2>
+      <button type="button" id="close" aria-label="Close index" autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 5 14 14M5 19 19 5"/>
+        </svg>
+      </button>
+    </div>
+    <div class="thumbnails"></div>
+  </dialog>
+</body>
+</html>
