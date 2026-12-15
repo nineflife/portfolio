@@ -88,6 +88,15 @@ function render() {
   book.innerHTML = stationary(current, "left") + stationary(current, "right");
   book.style.transform = placement(current);
   book.classList.remove("turning");
+
+  // Warm the browser cache for the photos on either side of this spread.
+  for (const nearby of [chapters[current - 2], chapters[current]]) {
+    if (nearby) {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = nearby.image;
+    }
+  }
 }
 
 function pageName(index) {

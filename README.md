@@ -2,6 +2,8 @@
 
 A page-turning portfolio covering 2006–2026. Open `index.html` in a browser to read it. The HTML, CSS, JavaScript, images and fonts are all local. It works offline without a build step.
 
+![The cover of ninef’s Lifebook with its page controls](assets/preview.jpg)
+
 ## Reading the book
 
 - Click or tap the cover to open it. Use the arrows, tap the left or right page, or swipe across the book.
