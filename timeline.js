@@ -8,6 +8,11 @@ const lifebook = {
   chapters: [
     {
       year: "Facebook",
+      facebook: {
+        name: "Thạch Mô Ni",
+        url: "https://www.facebook.com/ninef06042006",
+        avatar: "assets/photos/facebook-avatar.jpg",
+      },
       title: "First light",
       text: "Before my own memories, there were the stories people told me. This is where they all begin.",
       image: "assets/photos/2006.webp",
