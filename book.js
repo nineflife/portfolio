@@ -58,7 +58,7 @@ function page(index, side) {
 
   return `<article class="page chapter">
     <div class="chapter-head"><span>Chapter ${number(index)}</span><span>${escapeHTML(lifebook.title)}</span></div>
-    <h2>${escapeHTML(item.year)}<span>.</span></h2>
+    <h2 class="${String(item.year).length > 4 ? "long-label" : ""}">${escapeHTML(item.year)}<span>.</span></h2>
     ${compact.matches ? image : ""}
     <div class="story">
       <h3>${escapeHTML(item.title)}</h3>

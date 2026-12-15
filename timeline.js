@@ -7,7 +7,7 @@ const lifebook = {
   github: "https://github.com/NiNef-ai",
   chapters: [
     {
-      year: "2006",
+      year: "Facebook",
       title: "First light",
       text: "Before my own memories, there were the stories people told me. This is where they all begin.",
       image: "assets/photos/2006.webp",

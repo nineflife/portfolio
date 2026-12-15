@@ -389,6 +389,7 @@ svg {
   letter-spacing: -.066em;
   font-weight: 650;
 }
+.chapter h2.long-label { font-size: 17.2cqw }
 .chapter h2 span { color: var(--wine) }
 .story { position: absolute; bottom: 21%; left: 9%; width: 78% }
 .story h3 { font-size: 6.7cqw; font-weight: 570; letter-spacing: -.052em; margin-bottom: 3.3cqw }
