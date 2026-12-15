@@ -15,8 +15,6 @@ const last = chapters.length + 1;
 const number = n => String(n).padStart(2, "0");
 const escapeHTML = value => String(value).replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const facebookChapter = chapters.find(item => item.facebook);
-const facebookPanel = facebookChapter && createFacebookPanel(facebookChapter);
 let current = 0;
 let turn = null;
 
@@ -49,103 +47,23 @@ function backCover() {
   </article>`;
 }
 
-function createFacebookPanel(item) {
-  const { name, url, avatar } = item.facebook;
-  const handle = new URL(url).pathname.split("/").filter(Boolean).pop();
-  const portrait = `<img class="portrait" src="${escapeHTML(avatar)}" alt="" draggable="false">`;
-  const profileLink = `href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"`;
-  const photos = chapters.slice().reverse();
-  const panel = document.createElement("section");
-  panel.className = "facebook-panel";
-  panel.tabIndex = 0;
-  panel.setAttribute("aria-label", `${name} on Facebook and Lifebook posts`);
-  panel.innerHTML = `
-    <header class="facebook-header">
-      <img class="facebook-banner" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" draggable="false">
-      <div class="facebook-actions">
-        ${portrait}
-        <a class="facebook-link" ${profileLink} aria-label="View on Facebook">
-          <span><span class="link-prefix">View on </span>Facebook</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-      </div>
-      <h3>${escapeHTML(name)}</h3>
-      <a class="facebook-handle" ${profileLink}>@${escapeHTML(handle)}</a>
-    </header>
-    <div class="feed-switch" role="group" aria-label="Lifebook views">
-      <button type="button" aria-pressed="true">Lifebook posts</button>
-      <button type="button" aria-pressed="false">Photos</button>
-    </div>
-    <div class="feed-posts">
-      ${photos.map((chapter, i) => `
-        <article class="feed-post" tabindex="-1">
-          <header>${portrait}
-            <div><strong>${escapeHTML(name)}</strong><small>Lifebook · Chapter ${number(photos.length - i)}</small></div>
-          </header>
-          <p>${escapeHTML(chapter.text)}</p>
-          <img class="post-photo" draggable="false" src="${escapeHTML(chapter.image)}" alt="${escapeHTML(chapter.alt)}">
-        </article>`).join("")}
-    </div>
-    <div class="feed-photos" hidden>
-      ${photos.map(chapter => `
-        <button type="button" aria-label="Read ${escapeHTML(chapter.title)}">
-          <img draggable="false" src="${escapeHTML(chapter.image)}" alt="${escapeHTML(chapter.alt)}">
-        </button>`).join("")}
-    </div>
-    <a class="feed-end" ${profileLink}>See posts on Facebook</a>`;
-
-  const toolbar = panel.querySelector(".feed-switch");
-  const [postsButton, photosButton] = toolbar.querySelectorAll("button");
-  const posts = panel.querySelector(".feed-posts");
-  const gallery = panel.querySelector(".feed-photos");
-  function showPhotos(enabled) {
-    posts.hidden = enabled;
-    gallery.hidden = !enabled;
-    postsButton.setAttribute("aria-pressed", String(!enabled));
-    photosButton.setAttribute("aria-pressed", String(enabled));
-    panel.scrollTop = 0;
-    if (enabled) {
-      // Reveal the grid while keeping the view switch accessible on small screens.
-      const bottom = gallery.offsetTop + gallery.offsetHeight;
-      panel.scrollTop = Math.min(toolbar.offsetTop, bottom - panel.clientHeight);
-    }
-  }
-  postsButton.addEventListener("click", () => showPhotos(false));
-  photosButton.addEventListener("click", () => showPhotos(true));
-  [...gallery.children].forEach((button, index) => {
-    button.addEventListener("click", () => {
-      showPhotos(false);
-      const post = posts.children[index];
-      post.focus({ preventScroll: true });
-      panel.scrollTop = post.offsetTop - toolbar.offsetHeight;
-    });
-  });
-  return panel;
-}
-
 function page(index, side) {
   if (index === 0) return side === "right" ? cover() : "";
   if (index === last) return side === "left" || compact.matches ? backCover() : "";
 
   const item = chapters[index - 1];
   const image = `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" draggable="false">`;
-  if (side === "right" && !compact.matches) {
-    if (item.facebook) return '<div class="page facebook-slot"></div>';
+  if (side === "right" && !compact.matches)
     return `<figure class="page photograph">${image}</figure>`;
-  }
 
-  const story = `<div class="story">
-    <h3>${escapeHTML(item.title)}</h3>
-    <p>${escapeHTML(item.text)}</p>
-  </div>`;
-  let body = story;
-  if (compact.matches) {
-    body = item.facebook ? '<div class="facebook-slot"></div>' : image + story;
-  }
   return `<article class="page chapter">
     <div class="chapter-head"><span>Chapter ${number(index)}</span><span>${escapeHTML(lifebook.title)}</span></div>
     <h2 class="${String(item.year).length > 9 ? "long-label" : ""}">${escapeHTML(item.year)}<span>.</span></h2>
-    ${body}
+    ${compact.matches ? image : ""}
+    <div class="story">
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.text)}</p>
+    </div>
     <nav class="years" aria-label="Chapters">${chapters.map((chapter, i) =>
       `<button type="button" data-page="${i + 1}" ${i + 1 === index ? 'aria-current="page"' : ""}>${escapeHTML(chapter.year)}</button>`).join("")}
     </nav>
@@ -166,20 +84,8 @@ function placement(index) {
   return index === last ? "translateX(25%)" : "translateX(0%)";
 }
 
-// Reuse the panel on the turning sheet so the feed stays at the reader's position.
-let feedOffset = 0;
-function setSheets(markup) {
-  if (facebookPanel?.isConnected) feedOffset = facebookPanel.scrollTop;
-  book.innerHTML = markup;
-  const slot = book.querySelector(".facebook-slot");
-  if (slot) {
-    slot.append(facebookPanel);
-    facebookPanel.scrollTop = feedOffset;
-  }
-}
-
 function render() {
-  setSheets(stationary(current, "left") + stationary(current, "right"));
+  book.innerHTML = stationary(current, "left") + stationary(current, "right");
   book.style.transform = placement(current);
   book.classList.remove("turning");
 
@@ -242,12 +148,12 @@ function goTo(index, animate = true) {
   const side = forward || mobile ? "right" : "left";
   const recto = page(mobile && !forward ? current : from, side);
   const verso = mobile ? "" : page(current, forward ? "left" : "right");
-  setSheets(stationary(forward ? from : current, "left")
+  book.innerHTML = stationary(forward ? from : current, "left")
     + stationary(forward ? current : from, "right")
     + `<div class="leaf ${side}" inert>
       <div class="face">${recto}</div>
       ${verso ? `<div class="face reverse">${verso}</div>` : ""}
-    </div>`);
+    </div>`;
   book.classList.add("turning");
   const timing = {
     duration: mobile ? 480 : 780,
@@ -301,7 +207,6 @@ contents.addEventListener("click", event => {
 
 document.addEventListener("keydown", event => {
   if (contents.open || event.target === progress || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (facebookPanel?.contains(event.target) && ["Home", "End"].includes(event.key)) return;
   const destination = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: last };
   if (Object.hasOwn(destination, event.key)) {
     event.preventDefault();
@@ -312,9 +217,7 @@ document.addEventListener("keydown", event => {
 let gesture;
 book.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0 || event.target.closest("a,button")) return;
-  const inFeed = facebookPanel?.contains(event.target);
-  if (inFeed && event.pointerType === "mouse") return;
-  gesture = { x: event.clientX, y: event.clientY, id: event.pointerId, inFeed };
+  gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
   book.setPointerCapture(event.pointerId);
 });
 book.addEventListener("pointercancel", () => { gesture = null; });
@@ -322,11 +225,10 @@ book.addEventListener("pointerup", event => {
   if (gesture?.id !== event.pointerId) return;
   const dx = event.clientX - gesture.x;
   const dy = event.clientY - gesture.y;
-  const { inFeed } = gesture;
   gesture = null;
   if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
     goTo(current + (dx < 0 ? 1 : -1));
-  } else if (!inFeed && Math.hypot(dx, dy) < 12 && !turn) {
+  } else if (Math.hypot(dx, dy) < 12 && !turn) {
     const left = event.clientX < window.innerWidth / 2;
     const goBack = current === last || (current > 0 && left);
     goTo(current + (goBack ? -1 : 1));
