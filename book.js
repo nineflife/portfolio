@@ -15,7 +15,9 @@ const last = chapters.length + 1;
 const number = n => String(n).padStart(2, "0");
 const escapeHTML = value => String(value).replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-let current = 0;
+// A shared chapter link opens its spread. Missing or unknown names open the cover.
+const requestedChapter = new URLSearchParams(location.search).get("chapter")?.toLowerCase();
+let current = chapters.findIndex(item => String(item.year).toLowerCase() === requestedChapter) + 1;
 let turn = null;
 
 document.title = `${lifebook.name} — ${lifebook.title}`;
