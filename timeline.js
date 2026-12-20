@@ -5,7 +5,6 @@ const lifebook = {
   title: "Lifebook",
   years: "18/12/2026",
   coverNote: "(the day i miss you)",
-  coverPhoto: "assets/photos/cover.jpg",
   github: "https://github.com/NiNef-ai",
   chapters: [
     {
