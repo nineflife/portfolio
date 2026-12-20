@@ -28,6 +28,7 @@ document.querySelector(".total").textContent = number(last + 1);
 function cover() {
   return `<article class="page front cover">
     <h1>portfolio.</h1>
+    <img class="portrait" src="${escapeHTML(lifebook.coverPhoto)}" alt="Black-and-white portrait in a dark suit" width="853" height="1280" draggable="false">
     <div class="rule">
       <div class="credit">
         <span>${escapeHTML(lifebook.name)}</span>

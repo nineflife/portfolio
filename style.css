@@ -308,6 +308,13 @@ svg {
   line-height: 1;
   letter-spacing: -.062em;
 }
+.front .portrait {
+  position: absolute;
+  left: 10.2%;
+  bottom: 30.3%;
+  width: 42%;
+  height: auto;
+}
 .rule {
   position: absolute;
   top: 10.35%;

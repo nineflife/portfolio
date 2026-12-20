@@ -4,6 +4,7 @@ const lifebook = {
   name: "ninef",
   title: "Lifebook",
   years: "06/04/2006",
+  coverPhoto: "assets/photos/cover.jpg",
   github: "https://github.com/NiNef-ai",
   chapters: [
     {
