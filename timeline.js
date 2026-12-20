@@ -8,12 +8,11 @@ const lifebook = {
   github: "https://github.com/NiNef-ai",
   chapters: [
     {
-      year: "Facebook",
+      year: "About Me",
+      alias: "facebook",
+      header: "1",
       title: "First light",
       text: "Before my own memories, there were the stories people told me. This is where they all begin.",
-      image: "assets/photos/facebook.webp",
-      collage: true,
-      alt: "Three instant photos on navy paper showing a sunny courtyard, a selfie in glasses, and a smile beside a soccer field.",
     },
     {
       year: "Instagram",

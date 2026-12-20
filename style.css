@@ -349,12 +349,13 @@ svg {
 }
 
 /* Interior spread */
-.chapter {
+.chapter, .blank {
   background: linear-gradient(100deg, #fcf9f2, #f4efe6);
   border-radius: .7% 0 0 .7%;
 }
-.chapter::before { opacity: .095 }
-.chapter::after {
+.blank { transform: scaleX(-1) }
+.chapter::before, .blank::before { opacity: .095 }
+.chapter::after, .blank::after {
   background: linear-gradient(to left, #644c3580 0, #9c8c795c 1.1%, #9c8c7929 3%, #fff9ee33 8%, transparent 12%);
 }
 .chapter-head, .years {

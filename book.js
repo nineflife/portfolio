@@ -12,12 +12,15 @@ const compact = matchMedia("(max-aspect-ratio: 11/10), (max-width: 720px)");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const chapters = lifebook.chapters;
 const last = chapters.length + 1;
+const blankPage = '<div class="page blank" aria-hidden="true"></div>';
 const number = n => String(n).padStart(2, "0");
 const escapeHTML = value => String(value).replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // A shared chapter link opens its spread. Missing or unknown names open the cover.
-const requestedChapter = new URLSearchParams(location.search).get("chapter")?.toLowerCase();
-let current = chapters.findIndex(item => String(item.year).toLowerCase() === requestedChapter) + 1;
+const requestedChapter = new URLSearchParams(location.search).get("chapter")?.toLowerCase().replaceAll("-", " ") ?? "";
+let current = chapters.findIndex(item =>
+  String(item.year).toLowerCase() === requestedChapter || item.alias === requestedChapter
+) + 1;
 let turn = null;
 
 document.title = `${lifebook.name} — ${lifebook.title}`;
@@ -51,6 +54,7 @@ function backCover() {
 }
 
 function chapterImage(item, thumbnail = false) {
+  if (!item.image) return "";
   const attributes = thumbnail ? 'alt="" loading="lazy"' : `alt="${escapeHTML(item.alt)}" draggable="false"`;
   return `<img src="${escapeHTML(item.image)}"${item.collage ? ' class="collage"' : ""} ${attributes}>`;
 }
@@ -61,11 +65,14 @@ function page(index, side) {
 
   const item = chapters[index - 1];
   const image = chapterImage(item);
-  if (side === "right" && !compact.matches)
+  if (side === "right" && !compact.matches) {
+    if (!image) return blankPage;
     return `<figure class="page photograph">${image}</figure>`;
+  }
 
+  const header = item.header ?? `Chapter ${number(index)}`;
   return `<article class="page chapter">
-    <div class="chapter-head"><span>Chapter ${number(index)}</span><span>${escapeHTML(lifebook.title)}</span></div>
+    <div class="chapter-head"><span>${escapeHTML(header)}</span><span>${escapeHTML(lifebook.title)}</span></div>
     <h2 class="${String(item.year).length > 9 ? "long-label" : ""}">${escapeHTML(item.year)}<span>.</span></h2>
     ${compact.matches ? image : ""}
     <div class="story">
@@ -99,7 +106,7 @@ function render() {
 
   // Warm the browser cache for the photos on either side of this spread.
   for (const nearby of [chapters[current - 2], chapters[current]]) {
-    if (nearby) {
+    if (nearby?.image) {
       const image = new Image();
       image.fetchPriority = "low";
       image.src = nearby.image;
@@ -187,7 +194,7 @@ function makeIndex() {
     button.setAttribute("aria-label", pageName(i));
     const item = chapters[i - 1];
     button.innerHTML = `<div class="mini">${item
-      ? chapterImage(item, true)
+      ? chapterImage(item, true) || blankPage
       : (i === 0 ? cover() : '<div class="mini-back">to be<br>continued.</div>')}
       </div><span>${item ? escapeHTML(item.year) : pageName(i)}</span>`;
     button.addEventListener("click", () => {
