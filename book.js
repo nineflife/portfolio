@@ -34,9 +34,9 @@ function cover() {
     <div class="credit">
       <span>${escapeHTML(lifebook.years)}</span>
       <small>${escapeHTML(lifebook.coverNote)}</small>
+      <img class="signature" src="assets/signature.webp" alt="Signature" width="560" height="450" draggable="false">
     </div>
     <span class="category">${escapeHTML(lifebook.title)}</span>
-    <img class="signature" src="assets/signature.webp" alt="Signature" width="560" height="450" draggable="false">
   </article>`;
 }
 
