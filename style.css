@@ -308,18 +308,16 @@ svg {
   line-height: 1;
   letter-spacing: -.062em;
 }
-.rule {
+.front .signature {
   position: absolute;
-  top: 10.35%;
-  bottom: 30.3%;
-  left: 59.2%;
-  right: 6.4%;
-  border-left: max(.75px, .165cqw) solid;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: auto;
 }
 .credit {
   position: absolute;
-  inset: 73% 0 0;
-  border-top: max(.75px, .165cqw) solid;
+  inset: 53.7% 6.4% 30.3% 59.2%;
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -31,13 +31,12 @@ document.querySelector(".total").textContent = number(last + 1);
 function cover() {
   return `<article class="page front cover">
     <h1>About N! ?</h1>
-    <div class="rule">
-      <div class="credit">
-        <span>${escapeHTML(lifebook.years)}</span>
-        <small>${escapeHTML(lifebook.coverNote)}</small>
-      </div>
+    <div class="credit">
+      <span>${escapeHTML(lifebook.years)}</span>
+      <small>${escapeHTML(lifebook.coverNote)}</small>
     </div>
     <span class="category">${escapeHTML(lifebook.title)}</span>
+    <img class="signature" src="assets/signature.webp" alt="Signature" width="560" height="450" draggable="false">
   </article>`;
 }
 
