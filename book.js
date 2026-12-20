@@ -36,6 +36,7 @@ function cover() {
       <div class="credit">
         <span>${escapeHTML(lifebook.name)}</span>
         <span>${escapeHTML(lifebook.years)}</span>
+        <small>${escapeHTML(lifebook.coverNote)}</small>
       </div>
     </div>
     <span class="category">${escapeHTML(lifebook.title)}</span>

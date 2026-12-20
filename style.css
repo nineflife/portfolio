@@ -332,12 +332,12 @@ svg {
   padding: 3.7cqw 0 0 2cqw;
   display: flex;
   flex-direction: column;
-  gap: 3.4cqw;
   font-size: 3.6cqw;
   line-height: 1.15;
   letter-spacing: -.045em;
 }
-.credit span:first-child { text-transform: uppercase; letter-spacing: .58em; font-weight: 450 }
+.credit span:first-child { margin-bottom: 3.4cqw; text-transform: uppercase; letter-spacing: .58em; font-weight: 450 }
+.credit small { margin-top: 1.2cqw; font-size: 3.1cqw; letter-spacing: -.025em }
 .category {
   position: absolute;
   left: 10.2%;
