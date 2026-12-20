@@ -3,7 +3,7 @@
 const lifebook = {
   name: "ninef",
   title: "Lifebook",
-  years: "06/04/2006",
+  years: "18/12/2026",
   coverPhoto: "assets/photos/cover.jpg",
   github: "https://github.com/NiNef-ai",
   chapters: [
