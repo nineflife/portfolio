@@ -30,10 +30,9 @@ document.querySelector(".total").textContent = number(last + 1);
 
 function cover() {
   return `<article class="page front cover">
-    <h1>portfolio.</h1>
+    <h1>About N! ?</h1>
     <div class="rule">
       <div class="credit">
-        <span>${escapeHTML(lifebook.name)}</span>
         <span>${escapeHTML(lifebook.years)}</span>
         <small>${escapeHTML(lifebook.coverNote)}</small>
       </div>
